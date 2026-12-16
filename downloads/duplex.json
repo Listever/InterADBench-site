@@ -1,0 +1,50 @@
+[
+  {
+    "level": 1,
+    "id": "L1-12019",
+    "title": "Cell Phone",
+    "prompt": "Wait, what was on his phone screen?",
+    "response": "The retrieved evidence suggests that the video did not clearly show the contents of the phone screen.",
+    "reference": "The description only says that he looked down at his phone. It does not specify the text or other content on the screen.",
+    "offset": 12.56,
+    "duration": 20.784,
+    "narration": 1.618,
+    "user": 7.954,
+    "stop": 8.046,
+    "end": 10.062,
+    "reply": 15.858,
+    "lag": 266
+  },
+  {
+    "level": 2,
+    "id": "L2-14396",
+    "title": "Design of Death",
+    "prompt": "Wait, where did that key come from?",
+    "response": "The retrieved memory shows a man taking a key from his waist. I can’t confirm where the key came from.",
+    "reference": "The doctor found a key on Niu Jieshi that fit the padlock on the gate. He used it to open the gate and go inside.",
+    "offset": 12,
+    "duration": 23.616,
+    "narration": 3.714,
+    "user": 8.738,
+    "stop": 8.83,
+    "end": 10.174,
+    "reply": 16.738,
+    "lag": 261
+  },
+  {
+    "level": 3,
+    "id": "L3-1e1d7d48cd023c20601683fb2fe1da93",
+    "title": "Go Brother!",
+    "prompt": "Wait, why did the two of them need costumes to rescue Wan Sui?",
+    "response": "The retrieved memory shows Shi Fen suggesting that he and Miao Miaomiao sneak into the school dressed as Spider-Man and Iron Man to rescue Wan Sui. She nodded in agreement. I can’t confirm exactly why she agreed.",
+    "reference": "Wan Sui was kept at school for turning in a blank test. Shi Fen wanted to rescue him, so he asked Miao Miaomiao for money and suggested sneaking into the school in costume. She agreed.",
+    "offset": 12,
+    "duration": 31.872,
+    "narration": 2.466,
+    "user": 8.258,
+    "stop": 8.35,
+    "end": 11.006,
+    "reply": 18.498,
+    "lag": 272
+  }
+]

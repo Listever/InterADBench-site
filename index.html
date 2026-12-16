@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InterADBench | Interactive Audio Description for Movies</title>
+<meta name="description" content="Explore 2,175 time-anchored questions from 25 films. InterADBench evaluates how well AI answers viewers' questions during a movie.">
+<link rel="icon" href="media/mark.svg">
+<link rel="preload" href="media/cinema.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="duplex.css">
+<script defer src="icons.js"></script>
+<script defer src="benchmark.js"></script>
+<script defer src="media/duplex/timelines.js"></script>
+<script defer src="app.js"></script>
+<script defer src="duplex.js"></script>
+</head>
+<body>
+<a class="skip" href="#examples">Skip to examples</a>
+<header><div class="wrap head">
+<a class="brand" href="#overview"><img src="media/mark.svg" alt="">InterADBench</a>
+<nav id="nav" aria-label="Main">
+<a href="#overview" aria-current="page">Overview</a><a href="#examples">Examples</a>
+<a href="#duplex">Full Duplex</a>
+<a href="#leaderboard">Leaderboard</a><a href="#dataset">Dataset</a><a href="#evaluation">Evaluation</a>
+</nav>
+<a class="button dark" href="#resources"><i data-icon="download"></i>Resources</a>
+<button class="round" id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><i data-icon="menu"></i></button>
+</div></header>
+<main>
+<section id="overview" class="hero" aria-labelledby="title">
+ <h1 id="title">InterAD<span>Bench</span></h1>
+ <p>A Benchmark for Interactive Audio Description in Movies</p>
+ <div class="actions"><a href="#leaderboard" class="button gold"><i data-icon="trophy"></i>Leaderboard</a>
+ <a href="#examples" class="button glass"><i data-icon="circle-play"></i>Examples</a>
+ <a href="#duplex" class="button glass"><i data-icon="audio-lines"></i>Full Duplex</a></div>
+</section>
+<div class="wrap stats">
+ <a href="#dataset"><i data-icon="clapperboard"></i><div><strong>25</strong><span>Feature films</span></div></a>
+ <a href="#dataset"><i data-icon="messages-square"></i><div><strong>2,175</strong><span>Questions</span></div></a>
+ <a href="#dataset"><i data-icon="layers-3"></i><div><strong>3</strong><span>Task levels</span></div></a>
+ <a href="#leaderboard"><i data-icon="chart-column"></i><div><strong>8</strong><span>Methods</span></div></a>
+</div>
+<section id="examples" class="wrap section">
+ <div class="row"><h2>Interactive Examples</h2><div class="pager">
+ <button class="round" id="previous" title="Previous example" aria-label="Previous example"><i data-icon="chevron-left"></i></button>
+ <span id="position" aria-live="polite"></span><button class="round" id="next" title="Next example" aria-label="Next example"><i data-icon="chevron-right"></i></button></div>
+ </div>
+ <div class="demo">
+  <div>
+   <div class="player">
+    <video id="video" controls preload="none" playsinline></video>
+    <button id="play"><img alt="" id="poster"><span><i data-icon="play"></i></span><b id="runtime"></b></button>
+   </div>
+   <div class="tools">
+    <button id="ask"><i data-icon="message-circle-question"></i>Question <span></span></button>
+    <button id="reply"><i data-icon="audio-lines"></i>Answer <span></span></button>
+    <button id="captions" aria-expanded="false" aria-controls="transcript"><i data-icon="text-quote"></i>Transcript</button>
+   </div>
+   <div id="transcript" hidden></div>
+   <p id="error" role="alert" hidden>This video could not be loaded. Check the media folder.</p>
+  </div>
+  <div class="qa" aria-live="polite">
+   <div class="film-title"><span id="level"></span><span id="film"></span></div>
+   <h3 id="question"></h3>
+   <details id="history"><summary>Previous exchange<i data-icon="chevron-down"></i></summary><p></p><p></p></details>
+   <div class="tabs" id="answers" role="group" aria-label="Answer source"><button data-view="model" aria-pressed="true">InterAD response</button><button data-view="ref" aria-pressed="false">Reference answer</button></div>
+   <p id="answer"></p>
+  </div>
+ </div>
+ <div class="strip" id="strip" role="group" aria-label="Film examples"></div>
+ <p class="note">These five selected clips pair recorded InterAD responses with English narration and translated questions. Pauses were edited for playback and do not measure response time.</p>
+</section>
+<section id="duplex" aria-labelledby="duplex-heading">
+ <div class="wrap section">
+  <div class="row dp-head">
+   <h2 id="duplex-heading">Full-Duplex Interaction</h2>
+   <div class="dp-films" role="group" aria-label="Recorded interactions"></div>
+  </div>
+  <p class="dp-intro">What happens when a viewer speaks over the narrator? The film keeps playing as InterAD stops speaking, listens and answers.</p>
+  <div class="dp-pair">
+   <div class="dp-image">
+    <video id="duplex-video" playsinline controls preload="none" lang="zh-CN"></video>
+    <audio id="duplex-solo" preload="none" hidden></audio>
+   </div>
+   <div class="dp-info">
+    <div class="dp-title"><span id="dp-film"></span><span>Recorded replay · Mandarin</span></div>
+    <h3 id="dp-question" aria-live="polite"></h3>
+    <div class="dp-stats">
+     <button id="dp-barge" title="Play from just before the interruption"><span><i data-icon="circle-play"></i>Stop delay</span><strong></strong></button>
+     <button id="dp-gap" title="Play the recorded wait before the response"><span><i data-icon="circle-play"></i>Response gap</span><strong></strong></button>
+    </div>
+    <div class="dp-answer-head"><button id="dp-reply" title="Play the response"><i data-icon="circle-play"></i>InterAD response</button><button id="dp-reference" aria-pressed="false">Reference answer</button></div>
+    <p id="dp-answer"></p>
+   </div>
+  </div>
+  <div class="dp-console">
+   <div class="dp-tools">
+    <button id="dp-mix" aria-pressed="true" title="Listen to all tracks"><i data-icon="audio-lines"></i>Full mix</button>
+    <output id="dp-status" aria-live="off"></output>
+    <span class="dp-time"></span>
+    <button id="dp-zoom" title="Replay the interruption at half speed" aria-pressed="false"><i data-icon="scan-eye"></i>Overlap <span>0.5×</span></button>
+   </div>
+   <div class="dp-editor">
+    <div class="dp-labels"></div>
+    <div id="dp-tracks">
+     <div id="dp-ticks"></div>
+     <canvas aria-hidden="true"></canvas>
+     <div id="dp-overlap"></div><div id="dp-head"></div>
+     <input id="dp-scrub" type="range" aria-label="Position in the four-track replay" min="0" max="1" step="0.001" value="0">
+    </div>
+   </div>
+  </div>
+  <p id="dp-error" role="alert" hidden>Playback failed. Check the media files or try another browser.</p>
+  <div class="row dp-foot">
+   <p>Times come from speech boundaries in the recorded audio. The recording ends before any return to narration.</p>
+   <a id="dp-export" href="downloads/duplex.json" download="duplex.json"><i data-icon="download"></i>Timing data</a>
+  </div>
+  <details><summary>How were these interactions recorded?<i data-icon="chevron-down"></i></summary>
+   <p>These three examples come from the historical 2,175-question replay run. A prerecorded question interrupts synthesized narration. Voice activity detection triggers cancellation in the controller. Film audio, viewer speech and assistant output were recorded together. The playback log separates the assistant’s narration from its answer.</p>
+   <p>Stop delay runs from viewer speech onset to the end of overlapping narration. Response gap runs from the end of the question to the start of the spoken answer. Both are measured on the audio file. The system used no physical microphone or speaker. These selected examples exceed the 250 ms capture-lag threshold, so their timings do not establish live device latency.</p>
+   <p id="dp-receipt"></p>
+  </details>
+ </div>
+</section>
+<section id="leaderboard" class="tint">
+ <div class="wrap section">
+ <div class="row"><h2>Leaderboard</h2><a class="download" href="downloads/results.csv" download><i data-icon="download"></i>Results CSV</a></div>
+ <p class="intro">Eight methods, 2,100 questions and 24 films. Both metrics run from 1 to 5, with higher scores indicating better performance.</p>
+ <div class="row settings">
+ <div id="metrics" class="switch" role="group" aria-label="Metric"><button data-metric="1" aria-pressed="true">Correctness</button><button data-metric="3" aria-pressed="false">Grounding</button></div>
+ <label><input type="checkbox" id="valid"> Show sample counts</label>
+ </div>
+ <div class="scroll"><table id="scores" aria-label="Method results">
+ <thead><tr><th scope="col">Rank</th><th scope="col">Method</th>
+ <th scope="col"><button data-sort="0">L1</button></th><th scope="col"><button data-sort="1">L2</button></th><th scope="col"><button data-sort="2">L3</button></th><th scope="col"><button data-sort="3">Overall</button></th>
+ </tr></thead><tbody></tbody></table></div>
+ <p class="note" id="scope"></p>
+ <p class="note">Methods use different inputs and deployment settings. Scores average each method’s valid judgments. The table excludes <em>The Wind Guardians</em> (75 questions). <a href="#evaluation">Evaluation protocol <i data-icon="arrow-right"></i></a></p>
+ </div>
+</section>
+<section class="wrap section" id="dataset">
+ <div class="row"><h2>Dataset</h2><button class="download" id="catalog"><i data-icon="table-2"></i>Film breakdown</button></div>
+ <p class="intro">Can an assistant answer a question without spoiling the next scene? InterADBench places each question at a specific moment in a film. A system can use the story and conversation up to that instant.</p>
+ <div class="bar" aria-label="Question distribution"><div></div><div></div><div></div></div>
+ <div class="levels">
+ <article><h3><span>L1</span> Local recall</h3><b>1,333 questions &middot; 61.3%</b><p>Identify a detail in the current clip, such as the name of a company mentioned on a call.</p><a href="#examples" data-level="1">View example<i data-icon="arrow-right"></i></a></article>
+ <article><h3><span>L2</span> Cross-scene reasoning</h3><b>475 questions &middot; 21.8%</b><p>Connect an earlier event to a later action, such as a shortage of food that prompts a fishing trip.</p><a href="#examples" data-level="2">View example<i data-icon="arrow-right"></i></a></article>
+ <article><h3><span>L3</span> Follow-up dialogue</h3><b>367 questions &middot; 16.9%</b><p>Use a prior exchange to resolve a reference and explain why a character collected puzzle pieces.</p><a href="#examples" data-level="3">View example<i data-icon="arrow-right"></i></a></article>
+ </div>
+ <details><summary>How were the questions constructed?<i data-icon="chevron-down"></i></summary>
+ <p>Qwen generated questions and reference answers from Chinese film records. Local questions use clip descriptions and dialogue. Cross-scene questions draw on earlier events. Follow-ups build on a cross-scene question and include a scripted exchange. The construction pipeline checks evidence links and timing before export.</p></details>
+</section>
+<section class="tint" id="evaluation"><div class="wrap section">
+ <h2>Evaluation Protocol</h2>
+ <p class="intro">InterAD provides audio descriptions between lines of dialogue for blind and low-vision viewers. InterADBench tests what happens when a viewer interrupts to ask about the film.</p>
+ <div class="axes">
+ <article><h3><i data-icon="check"></i>Correctness</h3><p>Does the response answer the question? The judge compares the people, events and reasons in the response with the reference answer.</p></article>
+ <article><h3><i data-icon="book-open"></i>Grounding</h3><p>Does the evidence cited by the system support its answer? The judge checks the reported textual evidence and does not watch the film.</p></article>
+ </div>
+ <details><summary>Scoring and missing values<i data-icon="chevron-down"></i></summary><p>The C5 protocol uses Qwen3.8-27B to score each axis independently. A refusal without a plot claim can have a null grounding score. Missing scores are omitted. Valid numeric scores with warnings are retained. Each mean has its own sample count, and the two metrics are never added together.</p></details>
+ <details><summary>Evaluation subset and narration scope<i data-icon="chevron-down"></i></summary><p>The 2,175-question collection includes 25 films. The results subset contains 1,282 local questions, 463 cross-scene questions and 355 follow-ups. A separate audio description evaluation covers 3,311 clips from 24 films. Its scores are outside this leaderboard.</p></details>
+</div></section>
+<section class="wrap section" id="resources">
+ <h2>Resources</h2>
+ <div class="downloads">
+ <a href="downloads/examples.json" download><i data-icon="file-json"></i><div>Example annotations<small>JSON &middot; 5 English examples</small></div><i data-icon="download"></i></a>
+ <a href="downloads/film-counts.csv" download><i data-icon="film"></i><div>Question distribution<small>CSV &middot; 25 films</small></div><i data-icon="download"></i></a>
+ <a href="downloads/results.csv" download><i data-icon="chart-column"></i><div>Evaluation results<small>CSV &middot; 8 methods</small></div><i data-icon="download"></i></a>
+ </div>
+ <p class="note">The example release contains selected interactions from the full question set. Film excerpts are provided for research demonstrations. All film rights remain with their respective owners.</p>
+</section>
+</main>
+<footer><div class="wrap row"><a class="brand" href="#overview"><img src="media/mark.svg" alt="">InterADBench</a><a href="#overview">Back to top<i data-icon="arrow-up"></i></a></div></footer>
+<dialog id="films" aria-labelledby="film-list-title">
+<div class="row"><h2 id="film-list-title">Questions by film</h2><button class="round" id="close" aria-label="Close"><i data-icon="x"></i></button></div>
+<div class="scroll"><table><thead><tr><th>Film</th><th>L1</th><th>L2</th><th>L3</th><th>Total</th></tr></thead><tbody></tbody><tfoot><tr><th>Total</th><td>1,333</td><td>475</td><td>367</td><td>2,175</td></tr></tfoot></table></div>
+<a class="download" href="downloads/film-counts.csv" download><i data-icon="download"></i>Download CSV</a></dialog>
+</body>
+</html>

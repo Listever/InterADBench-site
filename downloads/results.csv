@@ -1,0 +1,33 @@
+"Method ID","Method","Input","Level","Questions","Correctness mean","Correctness n","Grounding mean","Grounding n","Judge errors","Flagged"
+"minicpm_recent8","MiniCPM-o 4.5","Previous 8 s of video and audio, no timestamps","1",1282,2.24902114330462,1277,1.669291338582677,1270,5,444
+"minicpm_recent8","MiniCPM-o 4.5","Previous 8 s of video and audio, no timestamps","2",463,1.5464362850971922,463,1.140997830802603,461,0,288
+"minicpm_recent8","MiniCPM-o 4.5","Previous 8 s of video and audio, no timestamps","3",355,1.5169491525423728,354,1.1261261261261262,333,1,169
+"minicpm_recent8","MiniCPM-o 4.5","Previous 8 s of video and audio, no timestamps","all",2100,1.9699140401146131,2094,1.4636627906976745,2064,6,901
+"gemini35","Gemini 3.5","Current clip up to the question","1",1282,2.06786271450858,1282,1.9990366088631986,1038,0,0
+"gemini35","Gemini 3.5","Current clip up to the question","2",463,1.1536796536796536,462,1.2421052631578948,190,1,0
+"gemini35","Gemini 3.5","Current clip up to the question","3",355,1.5451977401129944,354,1.2384615384615385,130,1,0
+"gemini35","Gemini 3.5","Current clip up to the question","all",2100,1.7783603431839847,2098,1.8203240058910162,1358,2,0
+"only_grpo_ad","InterAD / Narration","GRPO narration memory only","1",1282,1.4347146207974981,1279,1.2895569620253164,1264,3,1279
+"only_grpo_ad","InterAD / Narration","GRPO narration memory only","2",463,1.6263498920086392,463,1.2835497835497836,462,0,463
+"only_grpo_ad","InterAD / Narration","GRPO narration memory only","3",355,1.6422535211267606,355,1.3577464788732394,355,0,355
+"only_grpo_ad","InterAD / Narration","GRPO narration memory only","all",2100,1.5121602288984264,2097,1.2998558385391639,2081,3,2097
+"only_dialogue","InterAD / Dialogue","Dialogue memory only","1",1282,1.6082877247849883,1279,1.4246250986582478,1267,3,1278
+"only_dialogue","InterAD / Dialogue","Dialogue memory only","2",463,1.9028077753779697,463,1.7136659436008677,461,0,463
+"only_dialogue","InterAD / Dialogue","Dialogue memory only","3",355,1.7887323943661972,355,1.6402266288951841,353,0,355
+"only_dialogue","InterAD / Dialogue","Dialogue memory only","all",2100,1.703862660944206,2097,1.525228255646324,2081,3,2096
+"only_anyface","InterAD / AnyFace","AnyFace memory only","1",1282,1.3125,1280,1.056044835868695,1249,2,1280
+"only_anyface","InterAD / AnyFace","AnyFace memory only","2",463,1.386609071274298,463,1.0096153846153846,416,0,463
+"only_anyface","InterAD / AnyFace","AnyFace memory only","3",355,1.5267605633802817,355,1.1384615384615384,325,0,355
+"only_anyface","InterAD / AnyFace","AnyFace memory only","all",2100,1.3651096282173498,2098,1.0597989949748743,1990,2,2098
+"only_cinesrd","InterAD / CineSRD","CineSRD memory only","1",1282,1.3806146572104019,1269,1.1866108786610878,1195,13,1268
+"only_cinesrd","InterAD / CineSRD","CineSRD memory only","2",463,1.4406047516198703,463,1.0214285714285714,420,0,463
+"only_cinesrd","InterAD / CineSRD","CineSRD memory only","3",355,1.5056497175141244,354,1.1722054380664653,331,1,354
+"only_cinesrd","InterAD / CineSRD","CineSRD memory only","all",2100,1.4151486097794823,2086,1.1485097636176773,1946,14,2085
+"full","InterAD / Memory","Full retrieved memory","1",1282,1.9531615925058547,1281,1.832411067193676,1265,1,1279
+"full","InterAD / Memory","Full retrieved memory","2",463,1.9438444924406046,463,1.7978260869565217,460,0,463
+"full","InterAD / Memory","Full retrieved memory","3",355,1.828169014084507,355,1.6816901408450704,355,0,355
+"full","InterAD / Memory","Full retrieved memory","all",2100,1.9299666507860886,2099,1.7990384615384616,2080,1,2097
+"mem_recent_av","InterAD / Memory + AV","Full memory and the previous 8 s of video and audio","1",1282,2.4633385335413416,1282,1.828125,1280,0,1282
+"mem_recent_av","InterAD / Memory + AV","Full memory and the previous 8 s of video and audio","2",463,1.9047619047619047,462,1.5509761388286334,461,1,462
+"mem_recent_av","InterAD / Memory + AV","Full memory and the previous 8 s of video and audio","3",355,1.8253521126760563,355,1.4548022598870056,354,0,355
+"mem_recent_av","InterAD / Memory + AV","Full memory and the previous 8 s of video and audio","all",2100,2.232491662696522,2099,1.704057279236277,2095,1,2099
