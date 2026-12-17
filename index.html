@@ -9,18 +9,20 @@
 <link rel="preload" href="media/cinema.webp" as="image">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="duplex.css">
+<link rel="stylesheet" href="narration.css">
 <script defer src="icons.js"></script>
 <script defer src="benchmark.js"></script>
 <script defer src="media/duplex/timelines.js"></script>
 <script defer src="app.js"></script>
 <script defer src="duplex.js"></script>
+<script defer src="narration.js"></script>
 </head>
 <body>
-<a class="skip" href="#examples">Skip to examples</a>
+<a class="skip" href="#narration">Skip to examples</a>
 <header><div class="wrap head">
 <a class="brand" href="#overview"><img src="media/mark.svg" alt="">InterADBench</a>
 <nav id="nav" aria-label="Main">
-<a href="#overview" aria-current="page">Overview</a><a href="#examples">Examples</a>
+<a href="#overview" aria-current="page">Overview</a><a href="#narration">Narration</a><a href="#examples">Interaction</a>
 <a href="#duplex">Full Duplex</a>
 <a href="#leaderboard">Leaderboard</a><a href="#dataset">Dataset</a><a href="#evaluation">Evaluation</a>
 </nav>
@@ -31,18 +33,48 @@
 <section id="overview" class="hero" aria-labelledby="title">
  <h1 id="title">InterAD<span>Bench</span></h1>
  <p>A Benchmark for Interactive Audio Description in Movies</p>
- <div class="actions"><a href="#leaderboard" class="button gold"><i data-icon="trophy"></i>Leaderboard</a>
- <a href="#examples" class="button glass"><i data-icon="circle-play"></i>Examples</a>
+ <div class="actions"><a href="#narration" class="button gold"><i data-icon="headphones"></i>Narration</a>
+ <a href="#examples" class="button glass"><i data-icon="messages-square"></i>Interaction</a>
  <a href="#duplex" class="button glass"><i data-icon="audio-lines"></i>Full Duplex</a></div>
 </section>
 <div class="wrap stats">
  <a href="#dataset"><i data-icon="clapperboard"></i><div><strong>25</strong><span>Feature films</span></div></a>
- <a href="#dataset"><i data-icon="messages-square"></i><div><strong>2,175</strong><span>Questions</span></div></a>
+ <a href="#narration"><i data-icon="audio-lines"></i><div><strong>3,311</strong><span>Narration clips</span></div></a>
+ <a href="#examples"><i data-icon="messages-square"></i><div><strong>2,175</strong><span>Questions</span></div></a>
  <a href="#dataset"><i data-icon="layers-3"></i><div><strong>3</strong><span>Task levels</span></div></a>
  <a href="#leaderboard"><i data-icon="chart-column"></i><div><strong>8</strong><span>Methods</span></div></a>
 </div>
+<section id="narration" class="wrap section" aria-labelledby="ad-heading">
+ <div class="row ad-heading">
+  <h2 id="ad-heading">Audio Description</h2>
+  <div class="switch" id="ad-mix" role="group" aria-label="Audio mix">
+   <button data-mix="ad" aria-pressed="true"><i data-icon="headphones"></i>With narration</button>
+   <button data-mix="film" aria-pressed="false"><i data-icon="film"></i>Film only</button>
+  </div>
+ </div>
+ <div class="ad-demo">
+  <div>
+   <div class="ad-stage">
+    <video id="ad-video" playsinline preload="none" controls></video>
+    <button id="ad-play"><img id="ad-cover" alt=""><span><i data-icon="play"></i></span><b></b></button>
+   </div>
+   <p role="alert" id="ad-error" hidden>This clip could not be loaded.</p>
+  </div>
+  <div class="ad-text">
+   <div class="ad-top"><h3 id="ad-title" aria-live="polite"></h3><div class="pager">
+    <button class="round" id="ad-prev" title="Previous scene" aria-label="Previous scene"><i data-icon="chevron-left"></i></button>
+    <span id="ad-count"></span>
+    <button class="round" id="ad-next" title="Next scene" aria-label="Next scene"><i data-icon="chevron-right"></i></button>
+   </div></div>
+   <div id="ad-cues" role="group" aria-label="Narration transcript"></div>
+   <a class="download" id="ad-qa" href="#examples">Hear the viewer’s question<i data-icon="arrow-right"></i></a>
+  </div>
+ </div>
+ <div class="strip" id="ad-scenes" role="group" aria-label="Narrated scenes"></div>
+ <p class="note">InterAD describes visual details for blind and low-vision viewers. Both mixes use the same English dub. The narrated mix adds translated model descriptions in a synthesized voice. The narration evaluation covers 3,311 clips from 24 films.</p>
+</section>
 <section id="examples" class="wrap section">
- <div class="row"><h2>Interactive Examples</h2><div class="pager">
+ <div class="row"><h2>Viewer Interaction</h2><div class="pager">
  <button class="round" id="previous" title="Previous example" aria-label="Previous example"><i data-icon="chevron-left"></i></button>
  <span id="position" aria-live="polite"></span><button class="round" id="next" title="Next example" aria-label="Next example"><i data-icon="chevron-right"></i></button></div>
  </div>
@@ -66,6 +98,7 @@
    <details id="history"><summary>Previous exchange<i data-icon="chevron-down"></i></summary><p></p><p></p></details>
    <div class="tabs" id="answers" role="group" aria-label="Answer source"><button data-view="model" aria-pressed="true">InterAD response</button><button data-view="ref" aria-pressed="false">Reference answer</button></div>
    <p id="answer"></p>
+   <a href="#narration" id="qa-ad" class="download"><i data-icon="headphones"></i>Hear this film’s narration</a>
   </div>
  </div>
  <div class="strip" id="strip" role="group" aria-label="Film examples"></div>
@@ -156,7 +189,7 @@
  <p class="intro">InterAD provides audio descriptions between lines of dialogue for blind and low-vision viewers. InterADBench tests what happens when a viewer interrupts to ask about the film.</p>
  <div class="axes">
  <article><h3><i data-icon="check"></i>Correctness</h3><p>Does the response answer the question? The judge compares the people, events and reasons in the response with the reference answer.</p></article>
- <article><h3><i data-icon="book-open"></i>Grounding</h3><p>Does the evidence cited by the system support its answer? The judge checks the reported textual evidence and does not watch the film.</p></article>
+ <article><h3><i data-icon="book-open"></i>Grounding</h3><p>Does the evidence supplied by the system support its answer? For example, naming CELL can be correct. Quoting the line that identifies CELL as the rival explains why. The judge reads the reported evidence without watching the film.</p></article>
  </div>
  <details><summary>Scoring and missing values<i data-icon="chevron-down"></i></summary><p>The C5 protocol uses Qwen3.8-27B to score each axis independently. A refusal without a plot claim can have a null grounding score. Missing scores are omitted. Valid numeric scores with warnings are retained. Each mean has its own sample count, and the two metrics are never added together.</p></details>
  <details><summary>Evaluation subset and narration scope<i data-icon="chevron-down"></i></summary><p>The 2,175-question collection includes 25 films. The results subset contains 1,282 local questions, 463 cross-scene questions and 355 follow-ups. A separate audio description evaluation covers 3,311 clips from 24 films. Its scores are outside this leaderboard.</p></details>
