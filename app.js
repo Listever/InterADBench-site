@@ -113,45 +113,103 @@ video.addEventListener('ended',()=>$('#play').hidden=false);
 $$('[data-view]').forEach(b=>b.onclick=()=>showAnswer(b.dataset.view));
 $$('[data-level]').forEach(a=>a.onclick=()=>showCase(cases.findIndex(c=>c.level===+a.dataset.level)));
 
-let metric=1,sort=3,descending=true;
-function renderTable(){
- const sorted=[...results].sort((a,b)=>(a.values[sort][metric]-b.values[sort][metric])*(descending?-1:1));
- const best=[0,1,2,3].map(i=>Math.max(...results.map(row=>row.values[i][metric])));
- const axis=metric===1?'Correctness':'Grounding';
- $('#scope').textContent=axis+(metric===1?' measures agreement with the reference answer.':' measures support from the evidence reported in the response.')+' Each column highlights its highest mean.';
- $('#scores').setAttribute('aria-label',axis+' by method');
- $$('[data-sort]').forEach((b,i)=>{
-  const label=i===3?'Overall':'L'+(i+1);
-  b.title='Sort by '+label;
-  b.innerHTML=label+icons[i===sort?(descending?'arrow-down':'arrow-up'):'arrow-up-down'];
-  b.parentElement.setAttribute('aria-sort',i===sort?(descending?'descending':'ascending'):'none');
- });
- $$('[data-metric]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.metric===metric));
- $('#scores tbody').replaceChildren(...sorted.map(row=>{
-  const tr=document.createElement('tr');
-  const rank=results.filter(r=>r.values[sort][metric]>row.values[sort][metric]).length+1;
-  const th=document.createElement('th');th.scope='row';th.textContent=row.method;
-  const small=document.createElement('small');small.textContent=row.input;
-  th.append(small);
-  tr.insertCell().textContent=rank;
-  tr.append(th);
-  row.values.forEach((values,i)=>{
-   const td=tr.insertCell(),n=values[metric+1].toLocaleString('en-US');
-   td.classList.toggle('best',values[metric]===best[i]);
-   td.textContent=values[metric].toFixed(3);
-   td.title=n+' valid judgments';
-   if($('#valid').checked){
-    const count=document.createElement('small');count.textContent='n = '+n;td.append(count);
-   }
-  });
-  return tr;
- }));
-}
-$$('[data-sort]').forEach(b=>b.onclick=()=>{
- descending=sort===+b.dataset.sort?!descending:true;sort=+b.dataset.sort;renderTable();
+const board = $('#scores');
+const compact = matchMedia('(max-width: 1200px)');
+const stacked = matchMedia('(max-width: 870px)');
+let subset = 3;
+const order = {qa:{index:0,desc:true},ad:{index:0,desc:true}};
+const fmt = n=>n.toLocaleString('en-US');
+const metrics = ['Correctness','Grounding'];
+const dimension = i=>'D'+(i+1)+' · '+narrationDimensions[i][1];
+narrationDimensions.forEach(([,name,description],i)=>{
+ const dt=document.createElement('dt'),dd=document.createElement('dd');
+ dt.textContent='D'+(i+1)+' · '+name;
+ dd.textContent=description;
+ $('#dimension-key').append(dt,dd);
 });
-$$('[data-metric]').forEach(b=>b.onclick=()=>{metric=+b.dataset.metric;renderTable()});
+
+function scoreHeader(track,i){
+ const state=order[track],active=i===state.index;
+ const dir=active?(state.desc?'descending':'ascending'):'none';
+ const icon=active?icons[state.desc?'arrow-down':'arrow-up']:'';
+ const narration=track==='ad';
+ const name=narration?dimension(i):metrics[i];
+ const label=narration?'<span>D'+(i+1)+icon+'</span>'+narrationDimensions[i][0]:name+icon;
+ return '<th scope="col" id="'+track+i+'" aria-sort="'+dir+'"><button data-sort="'+track+i+
+  '" title="'+name+'" aria-label="Sort by '+name+'">'+label+'</button></th>';
+}
+function scoreCell(track,i,row,best){
+ const [value,n]=row.pairs[i];
+ const count=fmt(n);
+ return '<td headers="'+track+' '+row.key+' '+track+i+'" title="'+count+' valid judgments"'+
+  (value===best[i]?' class="best"':'')+'>'+value.toFixed(3)+
+  ($('#valid').checked?'<small>n='+count+'</small>':'')+'</td>';
+}
+function group(track,rows,indices,title,summary){
+ const state=order[track],narration=track==='ad';
+ const score=r=>r.pairs[state.index][0];
+ const sorted=[...rows].sort((a,b)=>(score(a)-score(b))*(state.desc?-1:1));
+ const best=rows[0].pairs.map((_,i)=>Math.max(...rows.map(r=>r.pairs[i][0])));
+ const coverage=narration&&compact.matches;
+ const width=1+indices.length+Number(coverage);
+ const picker=coverage?'<select id="ad-dimension" aria-label="Narration dimension">'+
+  narrationDimensions.map((_,i)=>'<option value="'+i+'"'+(i===state.index?' selected':'')+'>'+dimension(i)+'</option>').join('')+'</select>':'';
+ const heading='<th class="track '+track+'" colspan="'+width+'" id="'+track+'"><div>'+
+  icons[narration?'headphones':'messages-square']+title+'<small>'+summary+'</small>'+picker+'</div></th>';
+ const header='<th scope="col" class="method '+track+'">Method</th>'+indices.map(i=>scoreHeader(track,i)).join('')+
+  (coverage?'<th scope="col" title="All successfully scored clips before intersection">Scored</th>':'');
+ const body=sorted.map(row=>{
+  const rank=1+rows.filter(r=>score(r)>score(row)).length;
+  const detail=narration?(coverage?'':fmt(row.scored)+' of 3,311 scored'):row.input;
+  return '<th class="method '+track+'" id="'+row.key+'" headers="'+track+'"><div><b>'+rank+'</b><span>'+
+   row.method+(detail?'<small>'+detail+'</small>':'')+'</span></div></th>'+
+   indices.map(i=>scoreCell(track,i,row,best)).join('')+
+   (coverage?'<td>'+fmt(row.scored)+'</td>':'');
+ });
+ return {heading,header,body,width};
+}
+function renderTable(){
+ const focus=board.contains(document.activeElement)?document.activeElement:null;
+ const questions=results.map(r=>{
+  const [,c,cn,g,gn]=r.values[subset];
+  return {...r,pairs:[[c,cn],[g,gn]]};
+ });
+ const qa=group('qa',questions,[0,1],'Interaction',fmt(results[0].values[subset][0])+' questions');
+ const ad=group('ad',narrationResults.map(r=>({...r,pairs:r.scores})),
+  compact.matches?[order.ad.index]:narrationDimensions.map((_,i)=>i),'Narration','2,530 shared clips');
+ const tr=cells=>'<tr>'+cells+'</tr>';
+ if(stacked.matches){
+  board.innerHTML=[qa,ad].map(g=>'<tbody>'+[g.heading,g.header,...g.body].map(tr).join('')+'</tbody>').join('');
+ }else{
+  const blank='<td class="empty" colspan="'+ad.width+'"></td>';
+  board.innerHTML='<thead>'+tr(qa.heading+ad.heading)+tr(qa.header+ad.header)+'</thead><tbody>'+
+   qa.body.map((cells,i)=>tr(cells+(ad.body[i]||blank))).join('')+'</tbody>';
+ }
+ if(focus){
+  const target=focus.id?document.getElementById(focus.id):board.querySelector('[data-sort="'+focus.dataset.sort+'"]');
+  target?.focus({preventScroll:true});
+ }
+ $$('[data-subset]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.subset===subset));
+ $('#scope').textContent='Interaction · '+(tasks[subset]||'All levels')+' · '+metrics[order.qa.index]+
+  '     |     Narration · '+dimension(order.ad.index)+' · '+fmt(narrationResults[0].scores[order.ad.index][1])+' applicable clips';
+}
+board.onclick=e=>{
+ const key=e.target.closest('[data-sort]')?.dataset.sort;
+ if(!key)return;
+ const state=order[key.slice(0,2)], index=+key.slice(2);
+ state.desc=state.index===index?!state.desc:true;
+ state.index=index;
+ renderTable();
+};
+board.onchange=e=>{
+ if(e.target.id==='ad-dimension'){
+  order.ad={index:+e.target.value,desc:true};
+  renderTable();
+ }
+};
+$$('[data-subset]').forEach(b=>b.onclick=()=>{subset=+b.dataset.subset;renderTable()});
 $('#valid').onchange=renderTable;
+for(const breakpoint of [compact,stacked])breakpoint.addEventListener('change',renderTable);
 for(const [name,...values] of counts){
  const tr=$('#films tbody').insertRow();
  const th=document.createElement('th');th.scope='row';th.textContent=name;tr.append(th);
@@ -171,8 +229,7 @@ if(location.protocol==='file:'){
   'examples.json':JSON.stringify(cases,null,2),
   'duplex.json':JSON.stringify(duplexData.map(({peaks,...record})=>record),null,2)+'\n',
   'film-counts.csv':csv([['Film (English display name)','L1','L2','L3','Questions','In results subset'],...counts]),
-  'results.csv':csv([['Method ID','Method','Input','Level','Questions','Correctness mean','Correctness n','Grounding mean','Grounding n','Judge errors','Flagged'],
-    ...results.flatMap(row=>row.values.map((values,i)=>[row.key,row.method,row.input,['1','2','3','all'][i],...values]))])
+  'leaderboard.csv':leaderboardCSV(results)
  };
  for(const link of $$('a[download]')){
   const name=link.getAttribute('href').split('/').pop();

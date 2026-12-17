@@ -1,0 +1,128 @@
+"Track","Method ID","Method","Setting","Subset","Metric","Mean","Valid n","Pool size","Declared","Attempted","Scored clips before intersection","Judge errors","Flagged"
+"Interaction","minicpm_recent8","MiniCPM-o 4.5","Previous 8 s of video and audio, no timestamps","L1","Correctness",2.24902114330462,1277,1282,1282,1282,"",5,444
+"Interaction","minicpm_recent8","MiniCPM-o 4.5","Previous 8 s of video and audio, no timestamps","L1","Grounding",1.669291338582677,1270,1282,1282,1282,"",5,444
+"Interaction","minicpm_recent8","MiniCPM-o 4.5","Previous 8 s of video and audio, no timestamps","L2","Correctness",1.5464362850971922,463,463,463,463,"",0,288
+"Interaction","minicpm_recent8","MiniCPM-o 4.5","Previous 8 s of video and audio, no timestamps","L2","Grounding",1.140997830802603,461,463,463,463,"",0,288
+"Interaction","minicpm_recent8","MiniCPM-o 4.5","Previous 8 s of video and audio, no timestamps","L3","Correctness",1.5169491525423728,354,355,355,355,"",1,169
+"Interaction","minicpm_recent8","MiniCPM-o 4.5","Previous 8 s of video and audio, no timestamps","L3","Grounding",1.1261261261261262,333,355,355,355,"",1,169
+"Interaction","minicpm_recent8","MiniCPM-o 4.5","Previous 8 s of video and audio, no timestamps","Overall","Correctness",1.9699140401146131,2094,2100,2100,2100,"",6,901
+"Interaction","minicpm_recent8","MiniCPM-o 4.5","Previous 8 s of video and audio, no timestamps","Overall","Grounding",1.4636627906976745,2064,2100,2100,2100,"",6,901
+"Interaction","gemini35","Gemini 3.5","Current clip up to the question","L1","Correctness",2.06786271450858,1282,1282,1282,1282,"",0,0
+"Interaction","gemini35","Gemini 3.5","Current clip up to the question","L1","Grounding",1.9990366088631986,1038,1282,1282,1282,"",0,0
+"Interaction","gemini35","Gemini 3.5","Current clip up to the question","L2","Correctness",1.1536796536796536,462,463,463,463,"",1,0
+"Interaction","gemini35","Gemini 3.5","Current clip up to the question","L2","Grounding",1.2421052631578948,190,463,463,463,"",1,0
+"Interaction","gemini35","Gemini 3.5","Current clip up to the question","L3","Correctness",1.5451977401129944,354,355,355,355,"",1,0
+"Interaction","gemini35","Gemini 3.5","Current clip up to the question","L3","Grounding",1.2384615384615385,130,355,355,355,"",1,0
+"Interaction","gemini35","Gemini 3.5","Current clip up to the question","Overall","Correctness",1.7783603431839847,2098,2100,2100,2100,"",2,0
+"Interaction","gemini35","Gemini 3.5","Current clip up to the question","Overall","Grounding",1.8203240058910162,1358,2100,2100,2100,"",2,0
+"Interaction","only_grpo_ad","InterAD / Narration","GRPO narration memory only","L1","Correctness",1.4347146207974981,1279,1282,1282,1282,"",3,1279
+"Interaction","only_grpo_ad","InterAD / Narration","GRPO narration memory only","L1","Grounding",1.2895569620253164,1264,1282,1282,1282,"",3,1279
+"Interaction","only_grpo_ad","InterAD / Narration","GRPO narration memory only","L2","Correctness",1.6263498920086392,463,463,463,463,"",0,463
+"Interaction","only_grpo_ad","InterAD / Narration","GRPO narration memory only","L2","Grounding",1.2835497835497836,462,463,463,463,"",0,463
+"Interaction","only_grpo_ad","InterAD / Narration","GRPO narration memory only","L3","Correctness",1.6422535211267606,355,355,355,355,"",0,355
+"Interaction","only_grpo_ad","InterAD / Narration","GRPO narration memory only","L3","Grounding",1.3577464788732394,355,355,355,355,"",0,355
+"Interaction","only_grpo_ad","InterAD / Narration","GRPO narration memory only","Overall","Correctness",1.5121602288984264,2097,2100,2100,2100,"",3,2097
+"Interaction","only_grpo_ad","InterAD / Narration","GRPO narration memory only","Overall","Grounding",1.2998558385391639,2081,2100,2100,2100,"",3,2097
+"Interaction","only_dialogue","InterAD / Dialogue","Dialogue memory only","L1","Correctness",1.6082877247849883,1279,1282,1282,1282,"",3,1278
+"Interaction","only_dialogue","InterAD / Dialogue","Dialogue memory only","L1","Grounding",1.4246250986582478,1267,1282,1282,1282,"",3,1278
+"Interaction","only_dialogue","InterAD / Dialogue","Dialogue memory only","L2","Correctness",1.9028077753779697,463,463,463,463,"",0,463
+"Interaction","only_dialogue","InterAD / Dialogue","Dialogue memory only","L2","Grounding",1.7136659436008677,461,463,463,463,"",0,463
+"Interaction","only_dialogue","InterAD / Dialogue","Dialogue memory only","L3","Correctness",1.7887323943661972,355,355,355,355,"",0,355
+"Interaction","only_dialogue","InterAD / Dialogue","Dialogue memory only","L3","Grounding",1.6402266288951841,353,355,355,355,"",0,355
+"Interaction","only_dialogue","InterAD / Dialogue","Dialogue memory only","Overall","Correctness",1.703862660944206,2097,2100,2100,2100,"",3,2096
+"Interaction","only_dialogue","InterAD / Dialogue","Dialogue memory only","Overall","Grounding",1.525228255646324,2081,2100,2100,2100,"",3,2096
+"Interaction","only_anyface","InterAD / AnyFace","AnyFace memory only","L1","Correctness",1.3125,1280,1282,1282,1282,"",2,1280
+"Interaction","only_anyface","InterAD / AnyFace","AnyFace memory only","L1","Grounding",1.056044835868695,1249,1282,1282,1282,"",2,1280
+"Interaction","only_anyface","InterAD / AnyFace","AnyFace memory only","L2","Correctness",1.386609071274298,463,463,463,463,"",0,463
+"Interaction","only_anyface","InterAD / AnyFace","AnyFace memory only","L2","Grounding",1.0096153846153846,416,463,463,463,"",0,463
+"Interaction","only_anyface","InterAD / AnyFace","AnyFace memory only","L3","Correctness",1.5267605633802817,355,355,355,355,"",0,355
+"Interaction","only_anyface","InterAD / AnyFace","AnyFace memory only","L3","Grounding",1.1384615384615384,325,355,355,355,"",0,355
+"Interaction","only_anyface","InterAD / AnyFace","AnyFace memory only","Overall","Correctness",1.3651096282173498,2098,2100,2100,2100,"",2,2098
+"Interaction","only_anyface","InterAD / AnyFace","AnyFace memory only","Overall","Grounding",1.0597989949748743,1990,2100,2100,2100,"",2,2098
+"Interaction","only_cinesrd","InterAD / CineSRD","CineSRD memory only","L1","Correctness",1.3806146572104019,1269,1282,1282,1282,"",13,1268
+"Interaction","only_cinesrd","InterAD / CineSRD","CineSRD memory only","L1","Grounding",1.1866108786610878,1195,1282,1282,1282,"",13,1268
+"Interaction","only_cinesrd","InterAD / CineSRD","CineSRD memory only","L2","Correctness",1.4406047516198703,463,463,463,463,"",0,463
+"Interaction","only_cinesrd","InterAD / CineSRD","CineSRD memory only","L2","Grounding",1.0214285714285714,420,463,463,463,"",0,463
+"Interaction","only_cinesrd","InterAD / CineSRD","CineSRD memory only","L3","Correctness",1.5056497175141244,354,355,355,355,"",1,354
+"Interaction","only_cinesrd","InterAD / CineSRD","CineSRD memory only","L3","Grounding",1.1722054380664653,331,355,355,355,"",1,354
+"Interaction","only_cinesrd","InterAD / CineSRD","CineSRD memory only","Overall","Correctness",1.4151486097794823,2086,2100,2100,2100,"",14,2085
+"Interaction","only_cinesrd","InterAD / CineSRD","CineSRD memory only","Overall","Grounding",1.1485097636176773,1946,2100,2100,2100,"",14,2085
+"Interaction","full","InterAD / Memory","Full retrieved memory","L1","Correctness",1.9531615925058547,1281,1282,1282,1282,"",1,1279
+"Interaction","full","InterAD / Memory","Full retrieved memory","L1","Grounding",1.832411067193676,1265,1282,1282,1282,"",1,1279
+"Interaction","full","InterAD / Memory","Full retrieved memory","L2","Correctness",1.9438444924406046,463,463,463,463,"",0,463
+"Interaction","full","InterAD / Memory","Full retrieved memory","L2","Grounding",1.7978260869565217,460,463,463,463,"",0,463
+"Interaction","full","InterAD / Memory","Full retrieved memory","L3","Correctness",1.828169014084507,355,355,355,355,"",0,355
+"Interaction","full","InterAD / Memory","Full retrieved memory","L3","Grounding",1.6816901408450704,355,355,355,355,"",0,355
+"Interaction","full","InterAD / Memory","Full retrieved memory","Overall","Correctness",1.9299666507860886,2099,2100,2100,2100,"",1,2097
+"Interaction","full","InterAD / Memory","Full retrieved memory","Overall","Grounding",1.7990384615384616,2080,2100,2100,2100,"",1,2097
+"Interaction","mem_recent_av","InterAD / Memory + AV","Full memory and the previous 8 s of video and audio","L1","Correctness",2.4633385335413416,1282,1282,1282,1282,"",0,1282
+"Interaction","mem_recent_av","InterAD / Memory + AV","Full memory and the previous 8 s of video and audio","L1","Grounding",1.828125,1280,1282,1282,1282,"",0,1282
+"Interaction","mem_recent_av","InterAD / Memory + AV","Full memory and the previous 8 s of video and audio","L2","Correctness",1.9047619047619047,462,463,463,463,"",1,462
+"Interaction","mem_recent_av","InterAD / Memory + AV","Full memory and the previous 8 s of video and audio","L2","Grounding",1.5509761388286334,461,463,463,463,"",1,462
+"Interaction","mem_recent_av","InterAD / Memory + AV","Full memory and the previous 8 s of video and audio","L3","Correctness",1.8253521126760563,355,355,355,355,"",0,355
+"Interaction","mem_recent_av","InterAD / Memory + AV","Full memory and the previous 8 s of video and audio","L3","Grounding",1.4548022598870056,354,355,355,355,"",0,355
+"Interaction","mem_recent_av","InterAD / Memory + AV","Full memory and the previous 8 s of video and audio","Overall","Correctness",2.232491662696522,2099,2100,2100,2100,"",1,2099
+"Interaction","mem_recent_av","InterAD / Memory + AV","Full memory and the previous 8 s of video and audio","Overall","Grounding",1.704057279236277,2095,2100,2100,2100,"",1,2099
+"Narration","gemini31","Gemini 3.1 Flash Lite","eval2_full_annotation_v1","all24_common","D1 Characters and actions",2.2776,2500,2530,3311,3311,3154,157,""
+"Narration","gemini31","Gemini 3.1 Flash Lite","eval2_full_annotation_v1","all24_common","D2 Setting",3.0754,1962,2530,3311,3311,3154,157,""
+"Narration","gemini31","Gemini 3.1 Flash Lite","eval2_full_annotation_v1","all24_common","D3 Genre conventions",2.0342,322,2530,3311,3311,3154,157,""
+"Narration","gemini31","Gemini 3.1 Flash Lite","eval2_full_annotation_v1","all24_common","D4 Camera and framing",2.2092,306,2530,3311,3311,3154,157,""
+"Narration","gemini31","Gemini 3.1 Flash Lite","eval2_full_annotation_v1","all24_common","D5 Sound cues",1.2709,683,2530,3311,3311,3154,157,""
+"Narration","gemini31","Gemini 3.1 Flash Lite","eval2_full_annotation_v1","all24_common","D6 On-screen text",2.1102,236,2530,3311,3311,3154,157,""
+"Narration","gemini31","Gemini 3.1 Flash Lite","eval2_full_annotation_v1","all24_common","D7 Cultural references",1.2034,59,2530,3311,3311,3154,157,""
+"Narration","gemini31","Gemini 3.1 Flash Lite","eval2_full_annotation_v1","all24_common","D8 Language and style",3.4296,2530,2530,3311,3311,3154,157,""
+"Narration","gemini31","Gemini 3.1 Flash Lite","eval2_full_annotation_v1","all24_common","D9 Within-clip coherence",2.4696,2530,2530,3311,3311,3154,157,""
+"Narration","qwenomni30b","Qwen3-Omni 30B-A3B","eval2_full_annotation_v1","all24_common","D1 Characters and actions",1.9096,2500,2530,3311,3254,3113,141,""
+"Narration","qwenomni30b","Qwen3-Omni 30B-A3B","eval2_full_annotation_v1","all24_common","D2 Setting",2.6774,1962,2530,3311,3254,3113,141,""
+"Narration","qwenomni30b","Qwen3-Omni 30B-A3B","eval2_full_annotation_v1","all24_common","D3 Genre conventions",1.705,322,2530,3311,3254,3113,141,""
+"Narration","qwenomni30b","Qwen3-Omni 30B-A3B","eval2_full_annotation_v1","all24_common","D4 Camera and framing",1.7059,306,2530,3311,3254,3113,141,""
+"Narration","qwenomni30b","Qwen3-Omni 30B-A3B","eval2_full_annotation_v1","all24_common","D5 Sound cues",1.7086,683,2530,3311,3254,3113,141,""
+"Narration","qwenomni30b","Qwen3-Omni 30B-A3B","eval2_full_annotation_v1","all24_common","D6 On-screen text",1.8983,236,2530,3311,3254,3113,141,""
+"Narration","qwenomni30b","Qwen3-Omni 30B-A3B","eval2_full_annotation_v1","all24_common","D7 Cultural references",1.1356,59,2530,3311,3254,3113,141,""
+"Narration","qwenomni30b","Qwen3-Omni 30B-A3B","eval2_full_annotation_v1","all24_common","D8 Language and style",3.0241,2530,2530,3311,3254,3113,141,""
+"Narration","qwenomni30b","Qwen3-Omni 30B-A3B","eval2_full_annotation_v1","all24_common","D9 Within-clip coherence",2.1372,2530,2530,3311,3254,3113,141,""
+"Narration","minicpm","MiniCPM-o 4.5 Duplex","eval2_full_annotation_v1","all24_common","D1 Characters and actions",1.8312,2500,2530,3311,3311,3148,163,""
+"Narration","minicpm","MiniCPM-o 4.5 Duplex","eval2_full_annotation_v1","all24_common","D2 Setting",2.5953,1962,2530,3311,3311,3148,163,""
+"Narration","minicpm","MiniCPM-o 4.5 Duplex","eval2_full_annotation_v1","all24_common","D3 Genre conventions",1.6335,322,2530,3311,3311,3148,163,""
+"Narration","minicpm","MiniCPM-o 4.5 Duplex","eval2_full_annotation_v1","all24_common","D4 Camera and framing",2.1307,306,2530,3311,3311,3148,163,""
+"Narration","minicpm","MiniCPM-o 4.5 Duplex","eval2_full_annotation_v1","all24_common","D5 Sound cues",1.5329,683,2530,3311,3311,3148,163,""
+"Narration","minicpm","MiniCPM-o 4.5 Duplex","eval2_full_annotation_v1","all24_common","D6 On-screen text",1.6568,236,2530,3311,3311,3148,163,""
+"Narration","minicpm","MiniCPM-o 4.5 Duplex","eval2_full_annotation_v1","all24_common","D7 Cultural references",1.0678,59,2530,3311,3311,3148,163,""
+"Narration","minicpm","MiniCPM-o 4.5 Duplex","eval2_full_annotation_v1","all24_common","D8 Language and style",2.6711,2530,2530,3311,3311,3148,163,""
+"Narration","minicpm","MiniCPM-o 4.5 Duplex","eval2_full_annotation_v1","all24_common","D9 Within-clip coherence",1.9245,2530,2530,3311,3311,3148,163,""
+"Narration","ours_sft1720","InterAD / SFT 1720","eval2_full_annotation_v1","all24_common","D1 Characters and actions",1.682,2500,2530,3311,3285,3187,98,""
+"Narration","ours_sft1720","InterAD / SFT 1720","eval2_full_annotation_v1","all24_common","D2 Setting",2.2655,1962,2530,3311,3285,3187,98,""
+"Narration","ours_sft1720","InterAD / SFT 1720","eval2_full_annotation_v1","all24_common","D3 Genre conventions",1.3665,322,2530,3311,3285,3187,98,""
+"Narration","ours_sft1720","InterAD / SFT 1720","eval2_full_annotation_v1","all24_common","D4 Camera and framing",1.5686,306,2530,3311,3285,3187,98,""
+"Narration","ours_sft1720","InterAD / SFT 1720","eval2_full_annotation_v1","all24_common","D5 Sound cues",1.4334,683,2530,3311,3285,3187,98,""
+"Narration","ours_sft1720","InterAD / SFT 1720","eval2_full_annotation_v1","all24_common","D6 On-screen text",1.6356,236,2530,3311,3285,3187,98,""
+"Narration","ours_sft1720","InterAD / SFT 1720","eval2_full_annotation_v1","all24_common","D7 Cultural references",1.2712,59,2530,3311,3285,3187,98,""
+"Narration","ours_sft1720","InterAD / SFT 1720","eval2_full_annotation_v1","all24_common","D8 Language and style",2.968,2530,2530,3311,3285,3187,98,""
+"Narration","ours_sft1720","InterAD / SFT 1720","eval2_full_annotation_v1","all24_common","D9 Within-clip coherence",1.9885,2530,2530,3311,3285,3187,98,""
+"Narration","ours_grpo933","InterAD / GRPO 933","eval2_full_annotation_v1","all24_common","D1 Characters and actions",2.028,2500,2530,3311,3297,3203,94,""
+"Narration","ours_grpo933","InterAD / GRPO 933","eval2_full_annotation_v1","all24_common","D2 Setting",2.7859,1962,2530,3311,3297,3203,94,""
+"Narration","ours_grpo933","InterAD / GRPO 933","eval2_full_annotation_v1","all24_common","D3 Genre conventions",1.5714,322,2530,3311,3297,3203,94,""
+"Narration","ours_grpo933","InterAD / GRPO 933","eval2_full_annotation_v1","all24_common","D4 Camera and framing",1.7745,306,2530,3311,3297,3203,94,""
+"Narration","ours_grpo933","InterAD / GRPO 933","eval2_full_annotation_v1","all24_common","D5 Sound cues",1.3792,683,2530,3311,3297,3203,94,""
+"Narration","ours_grpo933","InterAD / GRPO 933","eval2_full_annotation_v1","all24_common","D6 On-screen text",1.7458,236,2530,3311,3297,3203,94,""
+"Narration","ours_grpo933","InterAD / GRPO 933","eval2_full_annotation_v1","all24_common","D7 Cultural references",1.2712,59,2530,3311,3297,3203,94,""
+"Narration","ours_grpo933","InterAD / GRPO 933","eval2_full_annotation_v1","all24_common","D8 Language and style",3.2984,2530,2530,3311,3297,3203,94,""
+"Narration","ours_grpo933","InterAD / GRPO 933","eval2_full_annotation_v1","all24_common","D9 Within-clip coherence",2.3178,2530,2530,3311,3297,3203,94,""
+"Narration","shot_anyface03","Shot-by-Shot + AnyFace 0.3","eval2_full_annotation_v1","all24_common","D1 Characters and actions",1.6656,2500,2530,3311,3311,3063,248,""
+"Narration","shot_anyface03","Shot-by-Shot + AnyFace 0.3","eval2_full_annotation_v1","all24_common","D2 Setting",2.3445,1962,2530,3311,3311,3063,248,""
+"Narration","shot_anyface03","Shot-by-Shot + AnyFace 0.3","eval2_full_annotation_v1","all24_common","D3 Genre conventions",1.4441,322,2530,3311,3311,3063,248,""
+"Narration","shot_anyface03","Shot-by-Shot + AnyFace 0.3","eval2_full_annotation_v1","all24_common","D4 Camera and framing",1.5196,306,2530,3311,3311,3063,248,""
+"Narration","shot_anyface03","Shot-by-Shot + AnyFace 0.3","eval2_full_annotation_v1","all24_common","D5 Sound cues",1.2064,683,2530,3311,3311,3063,248,""
+"Narration","shot_anyface03","Shot-by-Shot + AnyFace 0.3","eval2_full_annotation_v1","all24_common","D6 On-screen text",1.1907,236,2530,3311,3311,3063,248,""
+"Narration","shot_anyface03","Shot-by-Shot + AnyFace 0.3","eval2_full_annotation_v1","all24_common","D7 Cultural references",1.1525,59,2530,3311,3311,3063,248,""
+"Narration","shot_anyface03","Shot-by-Shot + AnyFace 0.3","eval2_full_annotation_v1","all24_common","D8 Language and style",2.8071,2530,2530,3311,3311,3063,248,""
+"Narration","shot_anyface03","Shot-by-Shot + AnyFace 0.3","eval2_full_annotation_v1","all24_common","D9 Within-clip coherence",1.8881,2530,2530,3311,3311,3063,248,""
+"Narration","minicpm_duplex_charmem","MiniCPM-o 4.5 Duplex + character memory","eval2_full_annotation_v1","all24_common","D1 Characters and actions",1.6144,2500,2530,3311,3311,3205,106,""
+"Narration","minicpm_duplex_charmem","MiniCPM-o 4.5 Duplex + character memory","eval2_full_annotation_v1","all24_common","D2 Setting",2.0989,1962,2530,3311,3311,3205,106,""
+"Narration","minicpm_duplex_charmem","MiniCPM-o 4.5 Duplex + character memory","eval2_full_annotation_v1","all24_common","D3 Genre conventions",1.4255,322,2530,3311,3311,3205,106,""
+"Narration","minicpm_duplex_charmem","MiniCPM-o 4.5 Duplex + character memory","eval2_full_annotation_v1","all24_common","D4 Camera and framing",1.6569,306,2530,3311,3311,3205,106,""
+"Narration","minicpm_duplex_charmem","MiniCPM-o 4.5 Duplex + character memory","eval2_full_annotation_v1","all24_common","D5 Sound cues",1.3309,683,2530,3311,3311,3205,106,""
+"Narration","minicpm_duplex_charmem","MiniCPM-o 4.5 Duplex + character memory","eval2_full_annotation_v1","all24_common","D6 On-screen text",1.2373,236,2530,3311,3311,3205,106,""
+"Narration","minicpm_duplex_charmem","MiniCPM-o 4.5 Duplex + character memory","eval2_full_annotation_v1","all24_common","D7 Cultural references",1.0508,59,2530,3311,3311,3205,106,""
+"Narration","minicpm_duplex_charmem","MiniCPM-o 4.5 Duplex + character memory","eval2_full_annotation_v1","all24_common","D8 Language and style",2.2372,2530,2530,3311,3311,3205,106,""
+"Narration","minicpm_duplex_charmem","MiniCPM-o 4.5 Duplex + character memory","eval2_full_annotation_v1","all24_common","D9 Within-clip coherence",1.6593,2530,2530,3311,3311,3205,106,""

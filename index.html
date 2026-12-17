@@ -4,16 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>InterADBench | Interactive Audio Description for Movies</title>
-<meta name="description" content="Explore 2,175 time-anchored questions from 25 films. InterADBench evaluates how well AI answers viewers' questions during a movie.">
+<meta name="description" content="Compare movie narration and viewer interaction on InterADBench, with 3,311 narration clips and 2,175 time-anchored questions.">
 <link rel="icon" href="media/mark.svg">
 <link rel="preload" href="media/cinema.webp" as="image">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=tracks">
 <link rel="stylesheet" href="duplex.css">
 <link rel="stylesheet" href="narration.css">
 <script defer src="icons.js"></script>
 <script defer src="benchmark.js"></script>
 <script defer src="media/duplex/timelines.js"></script>
-<script defer src="app.js"></script>
+<script defer src="leaderboard.js"></script>
+<script defer src="app.js?v=tracks"></script>
 <script defer src="duplex.js"></script>
 <script defer src="narration.js"></script>
 </head>
@@ -42,7 +43,7 @@
  <a href="#narration"><i data-icon="audio-lines"></i><div><strong>3,311</strong><span>Narration clips</span></div></a>
  <a href="#examples"><i data-icon="messages-square"></i><div><strong>2,175</strong><span>Questions</span></div></a>
  <a href="#dataset"><i data-icon="layers-3"></i><div><strong>3</strong><span>Task levels</span></div></a>
- <a href="#leaderboard"><i data-icon="chart-column"></i><div><strong>8</strong><span>Methods</span></div></a>
+ <a href="#leaderboard"><i data-icon="chart-column"></i><div><strong>2</strong><span>Benchmark tracks</span></div></a>
 </div>
 <section id="narration" class="wrap section" aria-labelledby="ad-heading">
  <div class="row ad-heading">
@@ -158,18 +159,17 @@
 </section>
 <section id="leaderboard" class="tint">
  <div class="wrap section">
- <div class="row"><h2>Leaderboard</h2><a class="download" href="downloads/results.csv" download><i data-icon="download"></i>Results CSV</a></div>
- <p class="intro">Eight methods, 2,100 questions and 24 films. Both metrics run from 1 to 5, with higher scores indicating better performance.</p>
+ <div class="row"><h2>Leaderboard</h2><a class="download" href="downloads/leaderboard.csv" download><i data-icon="download"></i>Results CSV</a></div>
+ <p class="intro">Compare eight interaction methods and seven narration methods. Each track ranks methods independently on a 1–5 scale. Higher scores are better.</p>
  <div class="row settings">
- <div id="metrics" class="switch" role="group" aria-label="Metric"><button data-metric="1" aria-pressed="true">Correctness</button><button data-metric="3" aria-pressed="false">Grounding</button></div>
+ <div class="level-filter"><span>Interaction</span><div id="question-level" class="switch" role="group" aria-label="Question level">
+ <button data-subset="3" aria-pressed="true">Overall</button><button data-subset="0" aria-pressed="false">L1</button><button data-subset="1" aria-pressed="false">L2</button><button data-subset="2" aria-pressed="false">L3</button>
+ </div></div>
  <label><input type="checkbox" id="valid"> Show sample counts</label>
  </div>
- <div class="scroll"><table id="scores" aria-label="Method results">
- <thead><tr><th scope="col">Rank</th><th scope="col">Method</th>
- <th scope="col"><button data-sort="0">L1</button></th><th scope="col"><button data-sort="1">L2</button></th><th scope="col"><button data-sort="2">L3</button></th><th scope="col"><button data-sort="3">Overall</button></th>
- </tr></thead><tbody></tbody></table></div>
- <p class="note" id="scope"></p>
- <p class="note">Methods use different inputs and deployment settings. Scores average each method’s valid judgments. The table excludes <em>The Wind Guardians</em> (75 questions). <a href="#evaluation">Evaluation protocol <i data-icon="arrow-right"></i></a></p>
+ <div class="score-frame"><table id="scores" aria-label="Independent rankings for interaction and narration" aria-describedby="scope"></table></div>
+ <p class="note" id="scope" aria-live="polite"></p>
+ <p class="note">Interaction averages valid judgments for each metric. Narration uses clips scored for all seven methods. Inputs and generation settings vary across systems. <a href="#evaluation">Evaluation protocol <i data-icon="arrow-right"></i></a></p>
  </div>
 </section>
 <section class="wrap section" id="dataset">
@@ -192,14 +192,18 @@
  <article><h3><i data-icon="book-open"></i>Grounding</h3><p>Does the evidence supplied by the system support its answer? For example, naming CELL can be correct. Quoting the line that identifies CELL as the rival explains why. The judge reads the reported evidence without watching the film.</p></article>
  </div>
  <details><summary>Scoring and missing values<i data-icon="chevron-down"></i></summary><p>The C5 protocol uses Qwen3.8-27B to score each axis independently. A refusal without a plot claim can have a null grounding score. Missing scores are omitted. Valid numeric scores with warnings are retained. Each mean has its own sample count, and the two metrics are never added together.</p></details>
- <details><summary>Evaluation subset and narration scope<i data-icon="chevron-down"></i></summary><p>The 2,175-question collection includes 25 films. The results subset contains 1,282 local questions, 463 cross-scene questions and 355 follow-ups. A separate audio description evaluation covers 3,311 clips from 24 films. Its scores are outside this leaderboard.</p></details>
+ <details><summary>Interaction subset<i data-icon="chevron-down"></i></summary><p>The full collection includes 2,175 questions from 25 films. The C5 results exclude 75 questions from <em>The Wind Guardians</em>, leaving 1,282 local questions, 463 cross-scene questions and 355 follow-ups across 24 films.</p></details>
+ <details id="narration-protocol"><summary>Narration dimensions and coverage<i data-icon="chevron-down"></i></summary>
+ <p>Eval2 compares each description with the full, automatically annotated reference. Qwen3.8-27B evaluates the supplied text and timestamps. Of 3,311 clips from 24 films including <em>Seventy-Seven Days</em>, 2,530 received valid judgments for all seven methods. Only those shared clips contribute to the rankings.</p>
+ <p>D1–D7 apply when the reference contains the relevant information. D8 and D9 apply to every shared clip. The coverage count for each method includes all its successfully scored clips before taking the intersection. Missing judgments receive no score.</p>
+ <dl id="dimension-key"></dl></details>
 </div></section>
 <section class="wrap section" id="resources">
  <h2>Resources</h2>
  <div class="downloads">
  <a href="downloads/examples.json" download><i data-icon="file-json"></i><div>Example annotations<small>JSON &middot; 5 English examples</small></div><i data-icon="download"></i></a>
  <a href="downloads/film-counts.csv" download><i data-icon="film"></i><div>Question distribution<small>CSV &middot; 25 films</small></div><i data-icon="download"></i></a>
- <a href="downloads/results.csv" download><i data-icon="chart-column"></i><div>Evaluation results<small>CSV &middot; 8 methods</small></div><i data-icon="download"></i></a>
+ <a href="downloads/leaderboard.csv" download><i data-icon="chart-column"></i><div>Evaluation results<small>CSV &middot; Interaction and narration</small></div><i data-icon="download"></i></a>
  </div>
  <p class="note">The example release contains selected interactions from the full question set. Film excerpts are provided for research demonstrations. All film rights remain with their respective owners.</p>
 </section>
